@@ -1,3 +1,5 @@
+<!-- Shared settings for all projects in this folder and its subfolders.
+     A property set in a .csproj overrides the value from this file. -->
 <Project>
   <!-- Code quality -->
   <PropertyGroup>
@@ -5,5 +7,12 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+
+  <!-- Target framework and SDK defaults -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 </Project>
