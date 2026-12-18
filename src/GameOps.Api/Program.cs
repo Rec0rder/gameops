@@ -4,6 +4,7 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 app.MapOpenApi();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "GameOps API v1"));
 app.MapControllers();
 
 app.Run();
