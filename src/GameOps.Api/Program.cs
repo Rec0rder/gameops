@@ -1,10 +1,14 @@
 using System.Diagnostics;
 
 using GameOps.Api.Logging;
+using GameOps.Application.ClientVersions;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.Configure<ClientVersionOptions>(builder.Configuration.GetSection("ClientVersion"));
+builder.Services.AddSingleton<IClientVersionPolicy, ClientVersionPolicy>();
 
 var app = builder.Build();
 
